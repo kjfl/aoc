@@ -11,11 +11,11 @@
   },
   "remoteUser": "vscode",
   "mounts": [
-    "source=aoc-elixir-build,target=${containerWorkspaceFolder}/elixir/_build,type=volume",
-    "source=aoc-elixir-deps,target=${containerWorkspaceFolder}/elixir/deps,type=volume"
+    "source=aoc-elixir-build,target=${containerWorkspaceFolder}/aoc2026/_build,type=volume",
+    "source=aoc-elixir-deps,target=${containerWorkspaceFolder}/aoc2026/deps,type=volume"
   ],
 
-  "postCreateCommand": "cd elixir && sudo chown -R vscode _build deps && mix deps.get && mix compile",
+  "postCreateCommand": "cd aoc2026 && sudo chown -R vscode _build deps && mix deps.get && mix compile",
 
   "customizations": {
     "vscode": {
@@ -24,10 +24,10 @@
         "pantajoe.vscode-elixir-credo"
       ],
       "settings": {
-        "elixirLS.projectDir": "elixir",
+        "elixirLS.projectDir": "aoc2026",
         "elixirLS.dialyzerEnabled": false,
         "elixirLS.fetchDeps": false,
-        "terminal.integrated.cwd": "${workspaceFolder}/elixir",
+        "terminal.integrated.cwd": "${workspaceFolder}/aoc2026",
         "[elixir]": {
           "editor.formatOnSave": true,
           "editor.defaultFormatter": "JakeBecker.elixir-ls"
