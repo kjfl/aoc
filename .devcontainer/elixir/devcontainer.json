@@ -1,0 +1,38 @@
+{
+  "name": "Elixir (AoC 2026)",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "installZsh": true,
+      "configureZshAsDefaultShell": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=aoc-elixir-build,target=${containerWorkspaceFolder}/elixir/_build,type=volume",
+    "source=aoc-elixir-deps,target=${containerWorkspaceFolder}/elixir/deps,type=volume"
+  ],
+
+  "postCreateCommand": "cd elixir && sudo chown -R vscode _build deps && mix deps.get && mix compile",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "JakeBecker.elixir-ls",
+        "pantajoe.vscode-elixir-credo"
+      ],
+      "settings": {
+        "elixirLS.projectDir": "elixir",
+        "elixirLS.dialyzerEnabled": false,
+        "elixirLS.fetchDeps": false,
+        "terminal.integrated.cwd": "${workspaceFolder}/elixir",
+        "[elixir]": {
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "JakeBecker.elixir-ls"
+        }
+      }
+    }
+  }
+}
