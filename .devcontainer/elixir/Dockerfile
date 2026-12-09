@@ -8,4 +8,7 @@ RUN apt-get update \
 ENV MIX_HOME=/opt/mix \
     HEX_HOME=/opt/hex \
     ERL_AFLAGS="-kernel shell_history enabled"
-RUN mix local.hex --force && mix local.rebar --force && chmod -R a+rwX /opt/mix /opt/hex
+
+RUN mkdir -p /opt/mix /opt/hex \
+    && mix local.hex --force && mix local.rebar --force \
+    && chmod -R a+rwX /opt/mix /opt/hex
